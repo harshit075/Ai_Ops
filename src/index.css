@@ -3,8 +3,10 @@
 @plugin "tailwindcss-animate";
 
 /* ================================================================
-   AgentCore Launchpad design tokens (source of truth: mockup.html)
+   Murf AI Agents design tokens
    ================================================================ */
+
+/* --- Dark mode (default) --- */
 :root {
   --bg: #0B0E0D;            /* page plane */
   --panel: #141816;         /* card surface */
@@ -63,6 +65,52 @@
   --sidebar-accent-foreground: var(--amber);
   --sidebar-border: var(--line);
   --sidebar-ring: var(--amber);
+}
+
+/* --- Light mode --- */
+html.light {
+  --bg: #F5F7F5;
+  --panel: #FFFFFF;
+  --panel-2: #EEF1EE;
+  --line: #D6DDD7;
+  --line-2: #C4CEC5;
+  --ink: #111612;
+  --ink-2: #3A4A3D;
+  --ink-3: #7A8C7D;
+  --amber: #C87800;
+  --amber-soft: rgba(200, 120, 0, 0.10);
+  --s1: #1A67C4;
+  --s2: #107A54;
+  --s3: #A06500;
+  --s5: #5E52C4;
+  --good: #0A8A0A;
+  --warn: #C48000;
+  --serious: #C45A28;
+  --crit: #B02828;
+  --grid: #E2E8E3;
+  --code-bg: #F0F4F1;
+  --input-bg: #FAFBFA;
+
+  color-scheme: light;
+
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --card: var(--panel);
+  --card-foreground: var(--ink);
+  --popover: var(--panel-2);
+  --popover-foreground: var(--ink);
+  --primary: var(--amber);
+  --primary-foreground: #fff;
+  --secondary: var(--panel-2);
+  --secondary-foreground: var(--ink);
+  --muted: var(--panel-2);
+  --muted-foreground: var(--ink-2);
+  --accent: var(--amber-soft);
+  --accent-foreground: var(--amber);
+  --destructive: var(--crit);
+  --border: var(--line);
+  --input: var(--line-2);
+  --ring: var(--amber);
 }
 
 @theme inline {
@@ -316,6 +364,15 @@
     z-index: 99;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
   }
+
+  /* Light mode body overrides */
+  html.light body {
+    background-image:
+      radial-gradient(1100px 500px at 75% -10%, rgba(200, 120, 0, 0.04), transparent 60%),
+      repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.018) 0 1px, transparent 1px 56px),
+      repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.018) 0 1px, transparent 1px 56px);
+  }
+  html.light body::after { opacity: 0.015; }
 
   ::selection {
     background: var(--amber);
@@ -971,4 +1028,63 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--ink-3);
+}
+
+/* ================================================================
+   Light mode component overrides
+   ================================================================ */
+html.light .lp-topbar {
+  background: rgba(245, 247, 245, 0.95);
+}
+html.light .lp-nav-item:hover {
+  background: rgba(0, 0, 0, 0.03);
+}
+html.light .lp-node {
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+html.light .react-flow {
+  --xy-edge-stroke-default: var(--ink-3);
+  --xy-handle-background-color-default: var(--ink-3);
+  --xy-handle-border-color-default: var(--bg);
+  --xy-controls-button-background-color-default: var(--panel);
+  --xy-controls-button-background-color-hover-default: var(--panel-2);
+  --xy-minimap-background-color-default: var(--panel);
+  --xy-minimap-mask-background-color-default: rgba(245, 247, 245, 0.75);
+  --xy-minimap-node-background-color-default: var(--line-2);
+}
+html.light .react-flow__edge-path,
+html.light .react-flow__connection-path {
+  stroke: var(--ink-3);
+}
+html.light .react-flow__controls {
+  border-color: var(--line);
+}
+html.light .react-flow__controls-button {
+  background: var(--panel);
+  border-color: var(--line);
+  color: var(--ink-2);
+  fill: var(--ink-2);
+}
+
+/* Theme toggle button */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  cursor: pointer;
+  border: 1px solid var(--line-2);
+  color: var(--ink-2);
+  background: transparent;
+  text-transform: uppercase;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+  white-space: nowrap;
+}
+.theme-toggle:hover {
+  border-color: var(--amber);
+  color: var(--amber);
+  background: var(--amber-soft);
 }

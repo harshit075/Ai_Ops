@@ -1,6 +1,6 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { type Node, type Edge } from '@xyflow/react';
-import { Code, Eye, EyeOff, FolderOpen, Terminal, Save, Plus, Download, Upload, Rocket, Play, GithubIcon, Star, LayoutGrid } from 'lucide-react';
+import { Code, Eye, EyeOff, FolderOpen, Terminal, Save, Plus, Download, Upload, Rocket, Play, GithubIcon, Star, LayoutGrid, Moon, Sun } from 'lucide-react';
 import { FlowEditor } from './flow-editor';
 import { NodePalette } from './node-palette';
 import { PropertyPanel } from './property-panel';
@@ -132,6 +132,21 @@ export function MainLayout() {
   const [lastSaveTime, setLastSaveTime] = useState<Date | null>(
     initialState.project ? new Date(initialState.project.updatedAt) : null
   );
+
+  // Dark / light theme
+  const [isDark, setIsDark] = useState<boolean>(() => {
+    const saved = localStorage.getItem('murf_theme');
+    return saved ? saved === 'dark' : true; // default dark
+  });
+
+  useEffect(() => {
+    if (isDark) {
+      document.documentElement.classList.remove('light');
+    } else {
+      document.documentElement.classList.add('light');
+    }
+    localStorage.setItem('murf_theme', isDark ? 'dark' : 'light');
+  }, [isDark]);
 
   // Single source of truth for the code shown/executed/deployed (design 3.1)
   const [codeState, setCodeState] = useState<CodeState>(initialState.codeState);
@@ -453,13 +468,13 @@ export function MainLayout() {
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Topbar — Launchpad chrome */}
+        {/* Topbar — Murf AI Agents chrome */}
         <header className="lp-topbar flex-shrink-0">
           <div className="lp-brand">
             <span className="glyph">▲</span>
-            AGENTCORE<em>//</em>LAUNCHPAD
+            MURF<em>//</em>AI AGENTS
             <span className="text-ink-3 font-normal tracking-normal">·</span>
-            <span className="text-ink-2">STRANDS STUDIO</span>
+            <span className="text-ink-2">STUDIO</span>
           </div>
           <div className="lp-crumb hidden md:block">
             CONSOLE / STUDIO / <b>{(currentProject ? currentProject.name : 'UNTITLED PROJECT').toUpperCase()}</b>
@@ -471,6 +486,15 @@ export function MainLayout() {
               </span>
             )}
             <span className="lp-syschip"><span className="lp-led" />STUDIO READY</span>
+            {/* Dark / Light mode toggle */}
+            <button
+              className="theme-toggle"
+              onClick={() => setIsDark(prev => !prev)}
+              title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            >
+              {isDark ? <Sun className="w-3 h-3" /> : <Moon className="w-3 h-3" />}
+              {isDark ? 'Light' : 'Dark'}
+            </button>
             <a
               href="https://github.com/xiehust/strands_studio_ui"
               target="_blank"

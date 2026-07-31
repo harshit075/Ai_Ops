@@ -7,6 +7,7 @@ import { agentSwarm } from './agent-swarm';
 import { graphDag } from './graph-dag';
 import { skilledPirateAssistant } from './skilled-pirate-assistant';
 import { cachedResearchPipeline } from './cached-research-pipeline';
+import { aiIncidentResponse } from './ai-incident-response';
 
 export type { SampleFlow, SampleSkillDefinition } from './types';
 
@@ -21,4 +22,5 @@ export const SAMPLE_FLOWS: SampleFlow[] = [
   // Advanced
   skilledPirateAssistant,
   cachedResearchPipeline,
+  aiIncidentResponse,
 ];
